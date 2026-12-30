@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Vipul's Neurowell Clinic | Futuristic Neurology &amp; Brain Health</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#05060C',
+            violetGlow: '#2A1454',
+            cyanGlow: '#22D3EE',
+            tealGlow: '#14B8A6',
+            amberGlow: '#F59E0B',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #05060C;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    .hero-mesh {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(88, 28, 135, 0.38) 0%, transparent 42%),
+        radial-gradient(circle at 82% 45%, rgba(20, 184, 166, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(15, 23, 42, 0.9) 0%, #05060C 60%),
+        #05060C;
+    }
+    .glass-nav {
+      background: rgba(5, 6, 12, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glass-card:hover {
+      border-color: rgba(34, 211, 238, 0.4);
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.12);
+    }
+    .grid-overlay {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .glow-pill {
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.28);
+    }
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.04); }
+    }
+    .animate-pulse-slow {
+      animation: pulseSlow 4.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-400/25 selection:text-cyan-200">
+
+  <!-- Minimal Frosted Top Nav -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400/20 to-teal-500/10 border border-cyan-400/40 flex items-center justify-center">
+          <svg class="w-6 h-6 text-cyan-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-2.5 0-4.5 1.8-4.5 4.2 0 .6.1 1.1.3 1.6C5.6 9.4 4 11.4 4 13.8c0 2.7 2.2 4.9 4.9 4.9h.6v2.3h5v-2.3h.6c2.7 0 4.9-2.2 4.9-4.9 0-2.4-1.6-4.4-3.8-5 .2-.5.3-1 .3-1.6C16.5 4.8 14.5 3 12 3z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block text-[10px] tracking-[0.26em] uppercase text-cyan-300/90 font-medium">Dr. Vipul's</span>
+          <span class="font-display font-bold text-lg tracking-wider text-white leading-none">NEUROWELL</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.16em] text-slate-300 font-medium">
+        <a href="#specialties" class="hover:text-cyan-300 transition">Specialties</a>
+        <a href="#conditions" class="hover:text-cyan-300 transition">Diagnostics</a>
+        <a href="#journey" class="hover:text-cyan-300 transition">Patient Care</a>
+        <a href="#doctor" class="hover:text-cyan-300 transition">About Dr. Vipul</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openModal()" class="px-5 py-2.5 rounded-full border border-cyan-400/50 bg-cyan-400/10 hover:bg-cyan-400 hover:text-obsidian text-cyan-200 font-medium text-xs uppercase tracking-wider transition glow-pill">
+          Book Consultation ↗
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Futuristic Hero Section -->
+  <section class="relative hero-mesh grid-overlay pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-center relative z-10">
+
+      <!-- Left Copy -->
+      <div class="lg:col-span-6 space-y-7">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] uppercase tracking-[0.2em] text-cyan-300">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+          Next-Gen Clinical Neurology
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight leading-[1.06] text-white">
+          Dr. Vipul's <br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-teal-200 to-amber-200">Neurowell Clinic</span>
+        </h1>
+
+        <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-xl font-light">
+          Advanced neurology, cognitive health, and precision neural recovery redefined through evidence-based diagnostics and compassionate expertise.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <button onclick="openModal()" class="px-7 py-3.5 rounded-full border border-cyan-300/60 bg-cyan-400/15 hover:bg-cyan-300 hover:text-obsidian text-white font-semibold text-sm transition glow-pill">
+            Schedule Consultation ↗
+          </button>
+          <a href="#journey" class="px-6 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-medium text-sm transition">
+            View Clinic Hours (OPD &amp; Video)
+          </a>
+        </div>
+
+        <div class="pt-8 grid grid-cols-3 gap-6 border-t border-white/10 max-w-lg">
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-cyan-300">15+</p>
+            <p class="text-[11px] text-slate-400 uppercase tracking-wider mt-1">Years Experience</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-white">12K+</p>
+            <p class="text-[11px] text-slate-400 uppercase tracking-wider mt-1">Cases Treated</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-amber-300">4.9★</p>
+            <p class="text-[11px] text-slate-400 uppercase tracking-wider mt-1">Patient Rating</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive Glowing Neural Canvas -->
+      <div class="lg:col-span-6 relative flex items-center justify-center">
+        <div class="relative w-full max-w-[520px] aspect-square flex items-center justify-center">
+          <div class="absolute inset-6 rounded-full bg-gradient-to-tr from-cyan-500/20 via-purple-600/20 to-amber-400/15 blur-3xl animate-pulse-slow"></div>
+          <canvas id="neuralCanvas" width="520" height="520" class="w-full h-full relative z-10"></canvas>
+
+          <!-- Floating Glass Spec Card -->
+          <div class="absolute bottom-4 right-0 sm:right-4 z-20 glass-card rounded-2xl p-4 max-w-[230px]">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-cyan-300 font-semibold mb-1">Next OPD Available</p>
+            <p class="text-xs text-slate-200 leading-relaxed">In-Clinic &amp; HD Video Consultations open today at <span class="text-white font-semibold">05:30 PM</span>.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5-Card Glassmorphic Specialties Row -->
+  <section id="specialties" class="py-24 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+      <div>
+        <p class="text-xs uppercase tracking-[0.24em] text-cyan-300 font-semibold mb-2">Core Capabilities</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Advanced Neurology Specialties</h2>
+      </div>
+      <p class="text-slate-400 text-sm max-w-md">Targeted diagnosis and personalized treatment protocols for complex brain, spine, and nerve conditions.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="glass-card rounded-2xl p-6 transition duration-300 flex flex-col justify-between min-h-[210px]">
+        <div>
+          <span class="text-[11px] font-mono text-cyan-300/80">01</span>
+          <h3 class="font-display text-lg font-bold text-white mt-2">Headache &amp; Chronic Migraine</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Preventive mapping for recurring migraines &amp; tension headaches.</p>
+        </div>
+        <div class="mt-4 h-1 w-full bg-white/10 rounded-full overflow-hidden">
+          <div class="h-full w-4/5 bg-gradient-to-r from-cyan-400 to-teal-300"></div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 transition duration-300 flex flex-col justify-between min-h-[210px]">
+        <div>
+          <span class="text-[11px] font-mono text-amber-300/80">02</span>
+          <h3 class="font-display text-lg font-bold text-white mt-2">Stroke &amp; Recovery</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Secondary prevention and guided post-stroke neuro-rehab.</p>
+        </div>
+        <div class="mt-4 h-1 w-full bg-white/10 rounded-full overflow-hidden">
+          <div class="h-full w-3/4 bg-gradient-to-r from-amber-400 to-orange-400"></div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 transition duration-300 flex flex-col justify-between min-h-[210px]">
+        <div>
+          <span class="text-[11px] font-mono text-cyan-300/80">03</span>
+          <h3 class="font-display text-lg font-bold text-white mt-2">Epilepsy &amp; Seizures</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Precision EEG correlation and optimized anti-seizure plans.</p>
+        </div>
+        <div class="mt-4 h-1 w-full bg-white/10 rounded-full overflow-hidden">
+          <div class="h-full w-5/6 bg-gradient-to-r from-cyan-300 to-sky-400"></div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 transition duration-300 flex flex-col justify-between min-h-[210px]">
+        <div>
+          <span class="text-[11px] font-mono text-purple-300/80">04</span>
+          <h3 class="font-display text-lg font-bold text-white mt-2">Movement &amp; Parkinson's</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Tremors, stiffness, balance disorders, and vertigo care.</p>
+        </div>
+        <div class="mt-4 h-1 w-full bg-white/10 rounded-full overflow-hidden">
+          <div class="h-full w-2/3 bg-gradient-to-r from-purple-400 to-cyan-300"></div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 transition duration-300 flex flex-col justify-between min-h-[210px]">
+        <div>
+          <span class="text-[11px] font-mono text-amber-300/80">05</span>
+          <h3 class="font-display text-lg font-bold text-white mt-2">Neuropathy &amp; Spine Care</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Numbness, tingling, sciatica, and cervical nerve pain.</p>
+        </div>
+        <div class="mt-4 h-1 w-full bg-white/10 rounded-full overflow-hidden">
+          <div class="h-full w-4/5 bg-gradient-to-r from-amber-300 to-teal-300"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Diagnostics / Symptom Tabs -->
+  <section id="conditions" class="py-20 border-y border-white/10 bg-[#080A14]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="text-center mb-10">
+        <p class="text-xs uppercase tracking-[0.24em] text-cyan-300 font-semibold mb-2">Interactive Guide</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Symptom &amp; Diagnostic Navigator</h2>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 mb-8">
+        <button onclick="switchTab('migraine')" data-tab="migraine" class="tab-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold bg-cyan-400 text-obsidian transition">Migraine</button>
+        <button onclick="switchTab('vertigo')" data-tab="vertigo" class="tab-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-cyan-400/40 transition">Vertigo</button>
+        <button onclick="switchTab('nerve')" data-tab="nerve" class="tab-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-cyan-400/40 transition">Nerve Pain</button>
+        <button onclick="switchTab('memory')" data-tab="memory" class="tab-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-cyan-400/40 transition">Memory &amp; Sleep</button>
+      </div>
+
+      <div id="tabPanel" class="glass-card rounded-3xl p-8 sm:p-10"></div>
+    </div>
+  </section>
+
+  <!-- Patient Journey & Direct Care -->
+  <section id="journey" class="py-24 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-8">
+        <p class="text-xs uppercase tracking-[0.24em] text-cyan-300 font-semibold mb-2">Patient Journey</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-10">Direct Care in 3 Precision Steps</h2>
+
+        <div class="grid sm:grid-cols-3 gap-6">
+          <div class="glass-card rounded-2xl p-6">
+            <span class="text-xs font-mono text-cyan-300">STEP 01</span>
+            <h3 class="font-display text-lg font-bold text-white mt-2 mb-2">Precision Diagnosis</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Unhurried clinical history, focused neuro exam, and minimal necessary testing.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <span class="text-xs font-mono text-cyan-300">STEP 02</span>
+            <h3 class="font-display text-lg font-bold text-white mt-2 mb-2">Tailored Roadmap</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Evidence-based medication plan explained clearly without medical jargon.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <span class="text-xs font-mono text-cyan-300">STEP 03</span>
+            <h3 class="font-display text-lg font-bold text-white mt-2 mb-2">Neural Recovery</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Structured follow-ups, lifestyle guidance, and long-term preventive care.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="doctor" class="lg:col-span-4 glass-card rounded-3xl p-7 border-cyan-400/25">
+        <p class="text-xs uppercase tracking-[0.2em] text-amber-300 font-semibold mb-2">Consultation Desk</p>
+        <h3 class="font-display text-2xl font-bold text-white">Dr. Vipul</h3>
+        <p class="text-xs text-slate-400 mt-1 mb-6">Dr. Vipul's Neurowell Clinic</p>
+        <ul class="space-y-3 text-sm text-slate-300 mb-6">
+          <li class="flex items-center gap-2"><span class="text-cyan-400">●</span> Morning OPD: 10:00 AM – 01:30 PM</li>
+          <li class="flex items-center gap-2"><span class="text-cyan-400">●</span> Evening OPD: 05:30 PM – 08:30 PM</li>
+          <li class="flex items-center gap-2"><span class="text-amber-300">●</span> In-Clinic &amp; HD Video Consults</li>
+        </ul>
+        <button onclick="openModal()" class="w-full py-3.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-obsidian font-bold text-sm transition">
+          Reserve Your Slot ↗
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-12 bg-[#04050A]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+      <p><span class="text-white font-display font-semibold tracking-wider">DR. VIPUL'S NEUROWELL CLINIC</span> · Futuristic UI Prototype</p>
+      <p>Client Demo Version · Ready for Live Presentation</p>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card bg-[#0B0E1A]/95 rounded-3xl max-w-md w-full p-7 relative border border-cyan-400/30">
+      <button onclick="closeModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">✕</button>
+      <p class="text-[10px] uppercase tracking-[0.22em] text-cyan-300 font-semibold">Appointment Request</p>
+      <h3 class="font-display text-2xl font-bold text-white mt-1 mb-5">Dr. Vipul's Neurowell Clinic</h3>
+
+      <form onsubmit="submitBooking(event)" class="space-y-4">
+        <input required type="text" placeholder="Patient Full Name" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+        <input required type="tel" placeholder="Phone Number" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+        <select class="w-full px-4 py-3 rounded-xl bg-[#111626] border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+          <option>In-Clinic Consultation</option>
+          <option>HD Video Consultation</option>
+        </select>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-obsidian font-bold text-sm transition glow-pill">
+          Confirm Slot Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[110] hidden glass-card bg-[#0B0E1A] border border-cyan-400/50 text-cyan-200 px-5 py-3.5 rounded-2xl text-sm font-medium shadow-2xl">
+    ✓ Appointment request received! Reception will confirm shortly.
+  </div>
+
+  <script>
+    // Interactive Neural Particle Network Canvas
+    const canvas = document.getElementById('neuralCanvas');
+    const ctx = canvas.getContext('2d');
+    const nodes = [];
+    const numNodes = 65;
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+
+    for (let i = 0; i < numNodes; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const rx = (Math.random() * 0.85 + 0.15) * 185;
+      const ry = (Math.random() * 0.85 + 0.15) * 145;
+      nodes.push({
+        x: cx + Math.cos(angle) * rx,
+        y: cy + Math.sin(angle) * ry,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        r: Math.random() * 2.5 + 1.5,
+        color: Math.random() > 0.28 ? '#22D3EE' : '#F59E0B'
+      });
+    }
+
+    function drawNetwork() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle glowing brain silhouette outline
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 195, 152, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.16)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 85) {
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - dist / 85) * 0.35})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+
+      nodes.forEach(n => {
+        n.x += n.vx;
+        n.y += n.vy;
+        const norm = ((n.x - cx) / 190) ** 2 + ((n.y - cy) / 148) ** 2;
+        if (norm > 1) {
+          n.vx *= -1;
+          n.vy *= -1;
+        }
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = n.color;
+        ctx.shadowColor = n.color;
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      });
+
+      requestAnimationFrame(drawNetwork);
+    }
+    drawNetwork();
+
+    // Symptom Tabs
+    const tabContent = {
+      migraine: {
+        title: "Migraine & Chronic Headache Evaluation",
+        desc: "Structured identification of triggers, aura patterns, and preventive protocols to reduce reliance on emergency painkillers.",
+        items: ["One-sided throbbing headache", "Light & sound sensitivity", "Visual aura or nausea", "Frequent weekly episodes"]
+      },
+      vertigo: {
+        title: "Vertigo, Dizziness & Balance Assessment",
+        desc: "Distinguishing inner-ear positional vertigo from central neurological balance disorders for targeted recovery.",
+        items: ["Room-spinning sensations", "Unsteadiness while walking", "Motion-triggered nausea", "Sudden loss of balance"]
+      },
+      nerve: {
+        title: "Neuropathy, Sciatica & Spine Disorders",
+        desc: "Early non-surgical evaluation of nerve compression, tingling extremities, and radiating neck or lower-back pain.",
+        items: ["Pins & needles in hands/feet", "Burning night-time nerve pain", "Radiating arm or leg pain", "Muscle weakness or grip loss"]
+      },
+      memory: {
+        title: "Cognitive Health, Memory & Sleep",
+        desc: "Comprehensive screening for brain fog, persistent forgetfulness, sleep fragmentation, and movement tremors.",
+        items: ["Difficulty focusing or recall", "Disrupted sleep architecture", "Daytime fatigue & fog", "Subtle hand tremors"]
+      }
+    };
+
+    function switchTab(key) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        if (b.dataset.tab === key) {
+          b.className = "tab-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold bg-cyan-400 text-obsidian transition";
+        } else {
+          b.className = "tab-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-cyan-400/40 transition";
+        }
+      });
+      const d = tabContent[key];
+      document.getElementById('tabPanel').innerHTML = `
+        <h3 class="font-display text-2xl font-bold text-white mb-2">${d.title}</h3>
+        <p class="text-slate-300 text-sm leading-relaxed mb-6">${d.desc}</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          ${d.items.map(i => `<div class="flex items-center gap-2.5 p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200"><span class="text-cyan-300">✦</span>${i}</div>`).join('')}
+        </div>
+      `;
+    }
+    switchTab('migraine');
+
+    function openModal() {
+      const m = document.getElementById('bookingModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal() {
+      const m = document.getElementById('bookingModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function submitBooking(e) {
+      e.preventDefault();
+      closeModal();
+      const t = document.getElementById('toast');
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 4000);
+    }
+  </script>
+</body>
+</html>
